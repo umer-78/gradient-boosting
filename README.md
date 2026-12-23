@@ -22,7 +22,7 @@ housing.csv: 3,000 rows, 6 features, target 'price' (regression)
   R2               0.9594
 ```
 
-- **38 tests**, Python 3.10–3.12, NumPy the only dependency
+- **38 tests**, Python 3.11–3.14, NumPy the only dependency
 - Every analytic gradient is checked against finite differences — a boosting
   implementation with a wrong gradient still trains and still produces plausible
   numbers, it just converges to the wrong place
