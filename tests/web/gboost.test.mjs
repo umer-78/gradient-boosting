@@ -8,14 +8,14 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8'), want = JS
 const close = (a, b, why, by = 1e-7) => assert.ok(Math.abs(a - b) <= by * Math.max(1, Math.abs(b)), `${why}: ${a} is not ${b}`);
 const data = Object.fromEntries(['housing', 'churn'].map((n) => { const t = parseTable(read(`../../docs/data/${n}.csv`)), out = new Set(held[n]); return [n, { t, train: pickRows(t, t.y.reduce((l, _, i) => (out.has(i) || l.push(i), l), [])), test: pickRows(t, held[n]) }]; }));
 const options = (s) => ({ loss: s.loss, rounds: s.n_estimators, rate: s.learning_rate, depth: s.max_depth, minLeaf: s.min_samples_leaf, lambda: s.reg_lambda, bins: s.max_bins ?? 64, patience: s.early_stopping_rounds ?? 0 });
-const same = (tree, w, at, deep = 99) => { if (!deep) return; if (w.length === 2) { assert.ok(!tree.left, `${at} should be a leaf`); close(tree.value, w[0], at); assert.equal(tree.samples, w[1]); } else { assert.equal(tree.feature, w[0], `${at} feature`); close(tree.threshold, w[1], `${at} cut`); same(tree.left, w[2], `${at}L`, deep - 1); same(tree.right, w[3], `${at}R`, deep - 1); } };
+const same = (tree, w, at) => { if (w.length === 2) { assert.ok(!tree.left, `${at} should be a leaf`); close(tree.value, w[0], at); assert.equal(tree.samples, w[1]); } else { assert.equal(tree.feature, w[0], `${at} feature`); close(tree.threshold, w[1], `${at} cut`); same(tree.left, w[2], `${at}L`); same(tree.right, w[3], `${at}R`); } };
 const models = {};
 
 for (const [key, w] of Object.entries(want)) test(`${key}: the same trees, losses and scores as Python`, () => {
-  const { train, test: out } = data[key.split('-')[0]], m = (models[key] = fit(train.cols, train.y, options(w.settings), out)), p = predict(m, out.cols), by = key.endsWith('overgrown') ? 0.01 : 1e-7; // leaves of two rows are full of exact ties, which rounding breaks differently
-  close(m.base, w.base, 'base'); assert.equal(m.trees.length, w.trees); close(m.trees.reduce((s, t) => s + leaves(t), 0), w.leaves, 'leaves', by); assert.ok(Math.abs(bestRound(m) - w.best) <= (by > 1e-3 ? 3 : 0), 'best round');
-  const deep = by > 1e-3 ? 3 : 99; same(m.trees[0], w.first, 'tree 1 ', deep); same(m.trees[4], w.fifth, 'tree 5 ', deep);
-  w.train.forEach((v, i) => close(m.train[i * 20], v, `training loss ${i * 20}`, by)); w.held.forEach((v, i) => close(m.held[i * 20], v, `held-out loss ${i * 20}`, by)); w.guesses.forEach((v, i) => by > 1e-3 || close(p[i * 45], v, `guess ${i * 45}`));
+  const { train, test: out } = data[key.split('-')[0]], m = (models[key] = fit(train.cols, train.y, options(w.settings), out)), p = predict(m, out.cols), by = key.endsWith('overgrown') ? 0.001 : 1e-7; // nearly a fifth of this model's splits are exact ties, and numpy's exp() rounds its last digit differently, so a few late cuts land elsewhere
+  close(m.base, w.base, 'base'); assert.equal(m.trees.length, w.trees); close(m.trees.reduce((s, t) => s + leaves(t), 0), w.leaves, 'leaves'); assert.equal(bestRound(m), w.best);
+  same(m.trees[0], w.first, 'tree 1 '); same(m.trees[4], w.fifth, 'tree 5 ');
+  w.train.forEach((v, i) => close(m.train[i * 20], v, `training loss ${i * 20}`)); w.held.forEach((v, i) => close(m.held[i * 20], v, `held-out loss ${i * 20}`, by)); w.guesses.forEach((v, i) => by > 1e-7 || close(p[i * 45], v, `guess ${i * 45}`));
   const [a, b] = m.options.loss === 'squared' ? [rmse(out.y, p), r2(out.y, p)] : [accuracy(out.y, p), auc(out.y, p)]; close(a, w.scores[0], 'score', by); close(b, w.scores[1], 'score', by); [...gainImportance(m)].forEach((v, i) => close(v, w.gain[i], `gain ${i}`, by));
 });
 test('shuffling shows the random column is worth nothing, though gain ranks it third', () => {

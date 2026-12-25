@@ -15,9 +15,17 @@ export function cuts(values, bins) {
 }
 const binOf = (edges, v) => { let lo = 0, hi = edges.length; while (lo < hi) { const m = (lo + hi) >> 1; if (edges[m] < v) lo = m + 1; else hi = m; } return lo; };
 
+// numpy adds in blocks of eight, which rounds differently from a plain loop. Splits that tie are decided by that last digit.
+function total(v, rows, at = 0, n = rows.length) {
+  if (n < 8) { let s = 0; for (let i = 0; i < n; i++) s += v[rows[at + i]]; return s; }
+  if (n > 128) { let half = n >> 1; half -= half % 8; return total(v, rows, at, half) + total(v, rows, at + half, n - half); }
+  const r = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => v[rows[at + k]]); let i = 8; for (; i < n - (n % 8); i += 8) for (let k = 0; k < 8; k++) r[k] += v[rows[at + i + k]];
+  let s = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7])); for (; i < n; i++) s += v[rows[at + i]]; return s;
+}
+
 // grow one tree on the slopes; leaf(rows, value) is told where each row landed
 function grow(ctx, rows, depth) {
-  const { binned, edges, g, h, o } = ctx; let G = 0, H = 0; for (const i of rows) { G += g[i]; H += h[i]; }
+  const { binned, edges, g, h, o } = ctx; const G = total(g, rows), H = total(h, rows);
   const node = { value: -G / (H + o.lambda), samples: rows.length }, parent = (G * G) / (H + o.lambda);
   let best = null;
   if (depth < o.depth && rows.length >= 2 * o.minLeaf && H + o.lambda > 0) for (let f = 0; f < binned.length; f++) {

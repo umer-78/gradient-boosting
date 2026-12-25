@@ -33,7 +33,7 @@ housing.csv: 3,000 rows, 6 features, target 'price' (regression)
 ```
 
 - **38 tests**, Python 3.11–3.14, NumPy the only dependency
-- **9 more** check the demo's JavaScript against this package: the same trees, thresholds, losses and scores
+- **9 more** check the demo's JavaScript against this package: the same trees, thresholds, losses and scores (on the deliberately overgrown model, held-out loss agrees to 0.1%, because so many of its splits tie)
 - Every analytic gradient is checked against finite differences — a boosting
   implementation with a wrong gradient still trains and still produces plausible
   numbers, it just converges to the wrong place
