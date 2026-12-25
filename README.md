@@ -6,6 +6,16 @@
 
 **Live demo:** https://umer-78.github.io/gradient-boosting/
 
+In the demo you can:
+
+- price a house, follow the guess tree by tree, and see how much each feature moved it
+- grow your own model on the samples or your own CSV, and see which tree it should have stopped at
+- turn the surface it learned in 3D and watch steps wear down into slopes as trees are added
+- compare five learning rates on the same rows
+- catch it relying on a column of random numbers, then shuffle the column to prove it
+
+Your own table stays in the browser.
+
 Gradient boosting written from scratch in Python: histogram-binned regression
 trees, Newton leaf values, shrinkage, subsampling, early stopping and two kinds
 of feature importance. NumPy holds the arrays; every gradient, split and leaf is
@@ -23,6 +33,7 @@ housing.csv: 3,000 rows, 6 features, target 'price' (regression)
 ```
 
 - **38 tests**, Python 3.11–3.14, NumPy the only dependency
+- **9 more** check the demo's JavaScript against this package: the same trees, thresholds, losses and scores
 - Every analytic gradient is checked against finite differences — a boosting
   implementation with a wrong gradient still trains and still produces plausible
   numbers, it just converges to the wrong place
@@ -34,6 +45,7 @@ git clone https://github.com/umer-78/gradient-boosting.git
 cd gradient-boosting
 pip install -e ".[dev]"
 pytest -q                          # 38 tests
+node --test tests/web/*.test.mjs   # 9 tests of the demo, needs Node 22+
 
 gboost train      data/housing.csv
 gboost train      data/churn.csv --early-stopping 20 --rounds 2000
@@ -206,7 +218,9 @@ src/gboost/data.py       CSV loading and splitting
 src/gboost/cli.py        the `gboost` command
 data/                    two generated datasets, each with a planted noise column
 tools/make_data.py       the generator; CI fails if the output drifts
-tests/                   38 tests
+tools/export_demo.py     copies the tables into the demo and records the models it must match
+docs/gboost.js           the same algorithm for the browser
+tests/                   38 tests, plus 9 for the demo in tests/web
 ```
 
 ## Not included
