@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-scene="boost" data-fx-compact="" data-look="syne" data-hero="band" data-card="solid" data-motif="diag" data-backdrop="none" data-world="lab">
+<html lang="en" data-scene="boost" data-fx-compact="" data-look="syne" data-hero="right" data-card="solid" data-motif="diag" data-backdrop="none" data-world="lab" data-live>
 <head>
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gboost — Interactive Gradient Boosting Demo</title>
-  <meta name="description" content="Watch a histogram-binned gradient boosting model grow its decision boundary round by round on 2D data — Newton leaf values, shrinkage and all, in the browser.">
+  <title>Gradient Boosting: three hundred small corrections</title>
+  <meta name="description" content="Price a house and watch 300 small trees correct each other on the way to the answer. Grow your own model in the browser, on the samples or your own table, and catch it memorising.">
   <meta name="theme-color" content="#976e0d" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#140e05" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>Δ</text></svg>">
@@ -330,26 +330,26 @@
 
 <!-- fx:v2 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" id="fx-fonts">
-<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css"><link rel="stylesheet" href="fx-live.css">
 <style>:root { --fx-2: #06b6d4; --fx-3: #f59e0b; }</style>
 <!-- /fx:v2 -->
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="gboost — Interactive Gradient Boosting Demo">
-<meta property="og:description" content="Watch a histogram-binned gradient boosting model grow its decision boundary round by round on 2D data — Newton leaf values, shrinkage and all, in the browser.">
+<meta property="og:title" content="Gradient Boosting: three hundred small corrections">
+<meta property="og:description" content="Price a house and watch 300 small trees correct each other on the way to the answer. Grow your own model in the browser, on the samples or your own table, and catch it memorising.">
 <meta property="og:url" content="https://umer-78.github.io/gradient-boosting/">
 <meta property="og:image" content="https://umer-78.github.io/gradient-boosting/og.jpg">
-<meta property="og:image:alt" content="gboost — Interactive Gradient Boosting Demo: the live demo">
+<meta property="og:image:alt" content="Gradient Boosting: three hundred small corrections">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Syne', system-ui, sans-serif; --mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 800; --fx-tracking: -0.03em; --fx-title-case: none; --fx-radius: 12px; --fx-hero-radius: 22px; --fx-control-radius: 10px; --accent: #976e0d; --accent-hover: #815e0d; --accent-soft: #fcf0dc; --accent-glow: rgb(151 110 13 / 0.16); --on-accent: #ffffff; --fx-2: #8970dd; --fx-3: #a189f9; --bg: #fdf9f1; --bg-elevated: #fffdfa; --surface: #fffefc; --surface-2: #f8f3e9; --surface-3: #f1eadf; --border: #e4ddd1; --border-strong: #cbc3b6; --line: #e4ddd1; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #c9941d; --accent-hover: #e0a624; --accent-soft: rgb(201 148 29 / 0.14); --accent-glow: rgb(201 148 29 / 0.2); --on-accent: #181003; --fx-2: #b2a1fe; --fx-3: #beb1ff; --bg: #140e05; --bg-elevated: #1b150a; --surface: #1f180c; --surface-2: #272114; --surface-3: #312a1e; --border: #352f25; --border-strong: #484136; --line: #352f25; } }
 :root[data-look][data-theme="dark"] { --accent: #c9941d; --accent-hover: #e0a624; --accent-soft: rgb(201 148 29 / 0.14); --accent-glow: rgb(201 148 29 / 0.2); --on-accent: #181003; --fx-2: #b2a1fe; --fx-3: #beb1ff; --bg: #140e05; --bg-elevated: #1b150a; --surface: #1f180c; --surface-2: #272114; --surface-3: #312a1e; --border: #352f25; --border-strong: #484136; --line: #352f25; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
-<link rel="modulepreload" href="fx3d.js" data-fx>
+<link rel="modulepreload" href="vendor/motion.js">
 <link rel="canonical" href="https://umer-78.github.io/gradient-boosting/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "gboost — Interactive Gradient Boosting Demo", "url": "https://umer-78.github.io/gradient-boosting/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Watch a histogram-binned gradient boosting model grow its decision boundary round by round on 2D data — Newton leaf values, shrinkage and all, in the browser.", "image": "https://umer-78.github.io/gradient-boosting/og.jpg", "sameAs": "https://github.com/umer-78/gradient-boosting"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gradient Boosting: three hundred small corrections", "url": "https://umer-78.github.io/gradient-boosting/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Price a house and watch 300 small trees correct each other on the way to the answer. Grow your own model in the browser, on the samples or your own table, and catch it memorising.", "image": "https://umer-78.github.io/gradient-boosting/og.jpg", "sameAs": "https://github.com/umer-78/gradient-boosting"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -362,832 +362,81 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Machine learning &amp; AI · Python</span>
-      <div class="brand">
-        <div class="icon">Δ</div>
-        <div>
-          <h1>gboost</h1>
-          <p class="sub">Gradient boosting written from scratch — watch the decision boundary evolve over boosting rounds, right in your browser.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Three hundred small corrections</h1>
+          <p class="sub lede">Start by guessing the average. Grow a small tree that fixes a little of what’s wrong. Then do it again. That’s gradient boosting, and here you can watch every step of it.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/gradient-boosting">GitHub</a>
+        <a class="btn primary" href="#ask">Price a house</a>
+        <a class="btn" href="https://github.com/umer-78/gradient-boosting">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>gradient-boosting</span><span>machine-learning</span><span>numpy</span><span>from-scratch</span></div></div>
+      <div class="fx-live">
+        <div class="fx-live-stats"><div><b id="hTrees">0</b><span>trees so far</span></div><div><b id="hMiss">…</b><span>typical miss on a price</span></div><div><b id="hShare">…</b><span>of the differences explained</span></div></div>
+        <div class="fx-live-acts" id="hActs"></div>
+        <p class="fx-live-note">900 houses the model never trained on. Each dot climbs to the line as its guess gets closer to the real price.</p>
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="ctrl-h">
-      <h2 id="ctrl-h"><span class="section-num">01</span> Boost a boundary</h2>
-      <p class="muted" style="margin-top:0">Two interleaved half-moons in 2D. Each round fits one shallow tree to the gradients of the log loss, takes a fraction of the step it suggests (the learning rate), and repeats. Newton leaf values, histogram-binned splits and L2 regularisation — the same arithmetic as the Python package.</p>
-      <div class="row" style="margin-bottom:10px">
-        <div>
-          <label for="dataset">Dataset</label>
-          <select id="dataset">
-            <option value="moons" selected>two moons</option>
-            <option value="xor">xor quadrants</option>
-            <option value="circle">inner circle</option>
-          </select>
-        </div>
-        <div>
-          <label for="lr">Learning rate <span class="mono" id="lrVal">0.30</span></label>
-          <input id="lr" type="range" min="0.05" max="0.8" step="0.05" value="0.3">
-        </div>
-        <div>
-          <label for="depth">Max depth <span class="mono" id="depthVal">3</span></label>
-          <input id="depth" type="range" min="1" max="5" step="1" value="3">
-        </div>
-        <div>
-          <label for="rounds">Rounds <span class="mono" id="roundsVal">60</span></label>
-          <input id="rounds" type="range" min="5" max="150" step="5" value="60">
-        </div>
-        <button class="primary" id="playBtn">Play</button>
-        <button id="resetBtn">Reset</button>
-      </div>
-      <div class="slider-row" style="margin-bottom:12px">
-        <label for="step" style="margin:0;flex:0 0 auto">Round</label>
-        <input id="step" type="range" min="0" max="60" step="1" value="0">
-        <span class="mono" id="stepLabel">0 / 60</span>
-      </div>
-      <div class="viz">
-        <div>
-          <canvas id="boundary" width="520" height="400" role="img" aria-label="Decision boundary of the boosting model"></canvas>
-          <div class="legend">
-            <span><span class="dot" style="background:#2563eb"></span>class 0</span>
-            <span><span class="dot" style="background:#dc2626"></span>class 1</span>
-            <span class="muted">background shade = predicted probability</span>
-          </div>
-        </div>
-        <div>
-          <canvas id="loss" width="400" height="400" role="img" aria-label="Training loss over boosting rounds"></canvas>
-          <div class="legend"><span class="muted">training log loss per round (lower is better)</span></div>
+    <section class="card" id="ask" aria-labelledby="ask-h" data-fx-noreset>
+      <h2 id="ask-h">Price a house</h2>
+      <p class="lead" id="askLead"></p>
+      <div class="ask">
+        <div class="dials" id="dials"></div>
+        <div class="answer">
+          <p class="fig"><b id="price">…</b><span id="priceNote"></span></p>
+          <div class="field"><label for="upTo">Trees used <output id="upToV"></output></label><input id="upTo" type="range" min="0" max="300" value="300"></div>
+          <div id="runChart"></div>
         </div>
       </div>
-      <div class="stats" id="stats"></div>
-    </section>
-
-    <section class="card" aria-labelledby="over-h">
-      <h2 id="over-h"><span class="section-num">04</span> Overfitting: train vs validation loss</h2>
-      <p class="muted" style="margin-top:0">The data is split 70/30 before training. Trees fit only the training rows; the validation log loss is computed each round on held-out rows the booster never sees. Deep trees plus a high learning rate push the curves apart — that gap <em>is</em> overfitting.</p>
-      <canvas id="overfit" width="920" height="300" role="img" aria-label="Training and validation log loss over boosting rounds"></canvas>
-      <div class="split-key">
-        <span><span class="linekey" style="background:var(--accent)"></span> train log loss</span>
-        <span><span class="linekey" style="background:var(--bad)"></span> validation log loss</span>
-        <span id="overfitNote" class="muted"></span>
+      <div class="why">
+        <div><h3 id="whyTitle">What moved it</h3><div id="pushes"></div></div>
+        <div><h3>What one tree asks</h3><div class="field"><label for="which">Tree <output id="whichV"></output></label><input id="which" type="range" min="1" max="300" value="1"></div><ol class="asks" id="asks"></ol><p class="big-line small" id="asksSay" aria-live="polite"></p></div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="imp2-h">
-      <h2 id="imp2-h"><span class="section-num">05</span> Feature importance (gain) — interactive</h2>
-      <p class="muted" style="margin-top:0">Total split gain accumulated from the trees actually grown above, normalised to sum to 1. Hover a bar for the exact share. Remember section 03: on noisy data gain can crown a noise column — this chart measures training gain only.</p>
-      <div id="impBars"></div>
-      <p class="muted" id="impReadout" style="margin-bottom:0;font-size:13px">Hover a row to inspect it.</p>
-    </section>
-
-    <section class="card" aria-labelledby="res-h">
-      <h2 id="res-h"><span class="section-num">06</span> Residual plot</h2>
-      <p class="muted" style="margin-top:0">Each point is a training row: horizontal axis is the model's predicted probability at the current round, vertical axis is the residual (label − prediction). A well-behaved fit scatters residuals around zero across the whole probability range; structure in the cloud means the model is missing something.</p>
-      <canvas id="resid" width="920" height="300" role="img" aria-label="Residuals versus predicted probability"></canvas>
-      <div class="split-key">
-        <span><span class="dot" style="background:#2563eb"></span> residual ≈ 0 band</span>
-        <span><span class="dot" style="background:#dc2626"></span> positive residual (under-predicted)</span>
-        <span><span class="dot" style="background:#8b5cf6"></span> negative residual (over-predicted)</span>
+    <section class="card" id="grow" aria-labelledby="grow-h" data-fx-noreset>
+      <h2 id="grow-h">Grow one yourself</h2>
+      <p class="lead">Seven rows in ten are for learning. The rest are held back to see whether it learned anything true. Change a setting and it grows again.</p>
+      <div class="drop" id="drop"><div class="seg" id="tables" role="group" aria-label="Table to learn from"></div><label class="btn" for="pick">Your own table</label><input id="pick" type="file" accept=".csv,.txt,.tsv,text/csv"><span id="goalBox" hidden><label for="goal">Predict</label><select id="goal"></select></span><p class="fine" id="tableSays"></p><p class="problem" id="problem" role="alert" hidden></p></div>
+      <div class="grower">
+        <div class="settings">
+          <div class="field"><label for="rate">Size of each correction <output id="rateV"></output></label><input id="rate" type="range" min="0" max="7" step="1" value="2"></div>
+          <div class="field"><label for="depth">Questions in a row <output id="depthV"></output></label><input id="depth" type="range" min="1" max="8" value="4"></div>
+          <div class="field"><label for="leaf">Fewest rows in a leaf <output id="leafV"></output></label><input id="leaf" type="range" min="1" max="100" value="20"></div>
+          <div class="field"><label for="rounds">Trees <output id="roundsV"></output></label><input id="rounds" type="range" min="50" max="600" step="50" value="300"></div>
+          <label class="check"><input type="checkbox" id="stop"> Stop once the held-back rows stop improving</label>
+          <div class="seg" id="presets" role="group" aria-label="Settings to try"></div>
+        </div>
+        <div class="curves"><div id="lossChart"></div><p class="big-line" id="growSays" aria-live="polite"></p><dl class="marks" id="marks"></dl></div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="how-h">
-      <h2 id="how-h"><span class="section-num">02</span> The loop</h2>
-      <p>Start from a constant. Ask the loss which way each prediction should move and how sharply. Fit one shallow tree to those gradients. Take a <em>fraction</em> of the step it suggests. Repeat.</p>
-      <p class="mono" style="background:var(--surface-2); padding:12px; border-radius:8px; overflow-x:auto">gain = G_left²/(H_left+λ) + G_right²/(H_right+λ) − G²/(H+λ)<br>leaf = −ΣG / (ΣH + λ)</p>
-      <p class="muted" style="margin-bottom:0">G and H are the summed gradients and hessians in a node. The leaf value is the minimiser of the second-order expansion — a Newton step — rather than the mean of the residuals. The learning rate is the whole trick: taking a tenth of each step and growing ten times as many trees reaches a better answer, because no single tree ever gets to be confident.</p>
+    <section class="card" id="shape" aria-labelledby="shape-h" data-fx-noreset>
+      <h2 id="shape-h">The shape it has learned</h2>
+      <p class="lead">Two of the columns run along the floor and the prediction is the height. One tree can only make steps. Add more and the steps wear down into slopes.</p>
+      <div class="shape-bar"><div class="field"><label for="axX">Along one side</label><select id="axX"></select></div><div class="field"><label for="axZ">Along the other</label><select id="axZ"></select></div><div class="field wide"><label for="shapeAt">Trees <output id="shapeAtV"></output></label><input id="shapeAt" type="range" min="0" max="300" value="300"></div><button type="button" class="primary" id="playShape">Grow it from nothing</button></div>
+      <div class="stage3d" id="surface" aria-label="The prediction as a surface over two columns. Drag or use the arrow keys to turn it."></div>
     </section>
 
-    <section class="card" aria-labelledby="imp-h">
-      <h2 id="imp-h"><span class="section-num">03</span> Gain importance is not importance</h2>
-      <p class="muted" style="margin-top:0">A column of pure noise with many distinct values gets more chances to produce a lucky split, and gain only counts how far the <em>training</em> loss fell when it did. On the package's churn data, gain ranks a noise column third of six — above <code class="mono">contract</code>. Permutation importance, measured on held-out data, gives it 0.000.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>feature</th><th>gain</th><th>permutation</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">tenure_months</td><td>0.359</td><td>0.540</td></tr>
-            <tr><td class="mono">monthly_charge</td><td>0.197</td><td>0.066</td></tr>
-            <tr><td class="mono">reference_id <span class="muted">(pure noise)</span></td><td style="color:var(--bad)">0.176</td><td style="color:var(--good)">0.000</td></tr>
-            <tr><td class="mono">contract</td><td>0.169</td><td>0.307</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="card" id="steps" aria-labelledby="steps-h" data-fx-noreset>
+      <h2 id="steps-h">Small steps get further</h2>
+      <p class="lead">Each tree suggests a correction. Taking all of it sounds quicker, but then every tree is trusted completely and the model chases accidents. Here are five sizes of step on the same rows.</p>
+      <div id="stepChart"></div>
+      <p class="big-line" id="stepSays" aria-live="polite"></p>
     </section>
 
-    <footer>38 tests · Python 3.10–3.12 · NumPy the only dependency · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <section class="card" id="noise" aria-labelledby="noise-h" data-fx-noreset>
+      <h2 id="noise-h">It can fall for random numbers</h2>
+      <p class="lead">One column in the customer table is a reference number: random, and different on every row. Ask the model which columns it relied on, then check by shuffling each one to see what breaks.</p>
+      <div class="noise-bar"><div class="field"><span class="lab" id="kind-l">The model</span><div class="seg" id="kind" role="group" aria-labelledby="kind-l"></div></div><div class="field"><span class="lab" id="on-l">Shuffle and test on</span><div class="seg" id="on" role="group" aria-labelledby="on-l"></div></div></div>
+      <div class="pairs" id="pairs"></div>
+      <p class="big-line" id="noiseSays" aria-live="polite"></p>
+    </section>
+
+    <footer>The trees, losses and scores match <a href="https://github.com/umer-78/gradient-boosting">the Python package</a>, checked tree by tree. The houses and customers are generated, so they describe nobody. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    // === RNG / data ===
-    function mulberry32(a) {
-      return function () {
-        let t = (a += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-    function gauss(rng) {
-      let u = 0, v = 0;
-      while (u === 0) u = rng();
-      while (v === 0) v = rng();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    }
-
-    function makeData(kind, n = 300, seed = 7) {
-      const rng = mulberry32(seed);
-      const X = [], y = [];
-      for (let i = 0; i < n; i++) {
-        const label = i % 2;
-        let x1, x2;
-        if (kind === "moons") {
-          const t = Math.PI * (i / n);
-          if (label === 0) { x1 = Math.cos(t); x2 = Math.sin(t); }
-          else { x1 = 1 - Math.cos(t); x2 = 0.5 - Math.sin(t); }
-          x1 += gauss(rng) * 0.12; x2 += gauss(rng) * 0.12;
-        } else if (kind === "xor") {
-          const q = i % 4;
-          x1 = (q === 0 || q === 3) ? rng() * 1.6 - 0.8 : rng() * 1.6 - 0.8;
-          x2 = (q === 0 || q === 3) ? rng() * 1.6 - 0.8 : rng() * 1.6 - 0.8;
-          // true xor-ish labels from quadrants; rebuild labels below
-          x1 = rng() * 2 - 1; x2 = rng() * 2 - 1;
-        } else { // circle
-          const r = label === 0 ? rng() * 0.55 : 0.75 + rng() * 0.45;
-          const a = rng() * Math.PI * 2;
-          x1 = Math.cos(a) * r + gauss(rng) * 0.05;
-          x2 = Math.sin(a) * r + gauss(rng) * 0.05;
-        }
-        X.push([x1, x2]);
-        if (kind === "xor") y.push((x1 * x2 > 0) ? 1 : 0);
-        else y.push(label);
-      }
-      return { X, y };
-    }
-
-    // === Histogram-binned regression tree + boosting (ports gboost) ===
-    function quantileEdges(values, maxBins) {
-      const sorted = [...values].sort((a, b) => a - b);
-      const edges = [];
-      for (let b = 1; b < maxBins; b++) {
-        const pos = (sorted.length - 1) * (b / maxBins);
-        const lo = Math.floor(pos), hi = Math.ceil(pos);
-        const v = sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-        if (!edges.length || v > edges[edges.length - 1]) edges.push(v);
-      }
-      return edges;
-    }
-    function searchsorted(edges, v) {
-      let lo = 0, hi = edges.length;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (edges[mid] < v) lo = mid + 1; else hi = mid; }
-      return lo;
-    }
-
-    function binFeatures(X, maxBins) {
-      const n = X.length, d = X[0].length;
-      const binned = Array.from({ length: n }, () => new Array(d));
-      const edges = [];
-      for (let f = 0; f < d; f++) {
-        const col = X.map((r) => r[f]);
-        const e = quantileEdges(col, maxBins);
-        edges.push(e);
-        for (let i = 0; i < n; i++) binned[i][f] = searchsorted(e, col[i]);
-      }
-      return { binned, edges };
-    }
-
-    function growTree(binned, edges, G, H, idx, depth, params) {
-      const gSum = idx.reduce((s, i) => s + G[i], 0);
-      const hSum = idx.reduce((s, i) => s + H[i], 0);
-      const node = { value: -gSum / (hSum + params.regLambda), feature: -1, threshold: 0, left: null, right: null, gain: 0 };
-      if (depth >= params.maxDepth || idx.length < 2 * params.minLeaf) return node;
-
-      const parent = (gSum * gSum) / (hSum + params.regLambda);
-      const d = binned[0].length;
-      let best = null;
-      const nBins = Math.max(...idx.flatMap((i) => binned[i])) + 1;
-
-      for (let f = 0; f < d; f++) {
-        const gHist = new Float64Array(nBins), hHist = new Float64Array(nBins), cHist = new Float64Array(nBins);
-        for (const i of idx) {
-          const b = binned[i][f];
-          gHist[b] += G[i]; hHist[b] += H[i]; cHist[b]++;
-        }
-        let cg = 0, ch = 0, cc = 0;
-        for (let b = 0; b < nBins - 1; b++) {
-          cg += gHist[b]; ch += hHist[b]; cc += cHist[b];
-          const nR = idx.length - cc;
-          if (cc < params.minLeaf || nR < params.minLeaf) continue;
-          if (ch < params.minChildWeight || (hSum - ch) < params.minChildWeight) continue;
-          const gL = cg, hL = ch, gR = gSum - cg, hR = hSum - ch;
-          const gain = (gL * gL) / (hL + params.regLambda) + (gR * gR) / (hR + params.regLambda) - parent;
-          if (!best || gain > best.gain) best = { feature: f, bin: b, gain };
-        }
-      }
-      if (!best || best.gain <= params.minGain) return node;
-
-      const thr = best.bin < edges[best.feature].length ? edges[best.feature][best.bin] : Infinity;
-      // split by bin using original binned codes: codes <= best.bin go left
-      // but our grow used binned codes; split indices by code
-      const leftIdx = [], rightIdx = [];
-      for (const i of idx) (binned[i][best.feature] <= best.bin ? leftIdx : rightIdx).push(i);
-      if (!leftIdx.length || !rightIdx.length) return node;
-
-      node.feature = best.feature; node.gain = best.gain; node.threshold = thr;
-      node.left = growTree(binned, edges, G, H, leftIdx, depth + 1, params);
-      node.right = growTree(binned, edges, G, H, rightIdx, depth + 1, params);
-      return node;
-    }
-
-    function treePredict(node, x) {
-      let n = node;
-      while (n.left) n = x[n.feature] <= n.threshold ? n.left : n.right;
-      // wait: we split on binned codes, threshold is edge value. Use raw x vs threshold.
-      // Actually split used codes <= bin. Equivalent: raw <= edges[bin]. thr set from edges. Good.
-      return n.value;
-    }
-
-    // Fix: predict must walk using raw feature vs threshold — done above.
-    // But growTree splits on codes; when predicting raw x we compare to edge. Correct for side="left" searchsorted.
-
-    function loglossInitial(y) {
-      const rate = Math.min(Math.max(y.reduce((a, b) => a + b, 0) / y.length, 1e-6), 1 - 1e-6);
-      return Math.log(rate / (1 - rate));
-    }
-    function sigmoid(z) { return 1 / (1 + Math.exp(-Math.max(-60, Math.min(60, z)))); }
-    function loglossValue(y, raw) {
-      let s = 0;
-      for (let i = 0; i < y.length; i++) s += Math.log1p(Math.exp(raw[i])) - y[i] * raw[i];
-      return s / y.length;
-    }
-
-    function boost(data, opts, valData) {
-      const { X, y } = data;
-      const { lr, maxDepth, rounds, seed = 0 } = opts;
-      const params = { maxDepth, minLeaf: 10, regLambda: 1.0, minGain: 0, minChildWeight: 1e-3 };
-      const { binned, edges } = binFeatures(X, 32);
-      const base = loglossInitial(y);
-      let raw = new Array(y.length).fill(base);
-      let rawVal = valData ? new Array(valData.y.length).fill(base) : null;
-      const trees = [];
-      const losses = [loglossValue(y, raw)];
-      const valLosses = valData ? [loglossValue(valData.y, rawVal)] : [];
-      const gainByFeature = new Array(X[0].length).fill(0);
-
-      function accumulateGains(node) {
-        if (!node || node.feature < 0) return;
-        gainByFeature[node.feature] += Math.max(node.gain, 0);
-        accumulateGains(node.left);
-        accumulateGains(node.right);
-      }
-
-      for (let r = 0; r < rounds; r++) {
-        const G = new Float64Array(y.length), H = new Float64Array(y.length);
-        for (let i = 0; i < y.length; i++) {
-          const p = sigmoid(raw[i]);
-          G[i] = p - y[i];
-          H[i] = Math.max(p * (1 - p), 1e-6);
-        }
-        const idx = Array.from({ length: y.length }, (_, i) => i);
-        const tree = growTree(binned, edges, G, H, idx, 0, params);
-        accumulateGains(tree);
-        for (let i = 0; i < y.length; i++) {
-          const xrow = X[i];
-          let n = tree;
-          while (n.left) n = xrow[n.feature] <= n.threshold ? n.left : n.right;
-          raw[i] += lr * n.value;
-        }
-        if (rawVal) {
-          for (let i = 0; i < valData.y.length; i++) {
-            const xrow = valData.X[i];
-            let n = tree;
-            while (n.left) n = xrow[n.feature] <= n.threshold ? n.left : n.right;
-            rawVal[i] += lr * n.value;
-          }
-          valLosses.push(loglossValue(valData.y, rawVal));
-        }
-        trees.push(tree);
-        losses.push(loglossValue(y, raw));
-      }
-      const gainTotal = gainByFeature.reduce((a, b) => a + b, 0) || 1;
-      const importance = gainByFeature.map((g) => g / gainTotal);
-      return { base, lr, trees, losses, valLosses, importance, predict(x) {
-        let s = this.base;
-        for (const t of this.trees) {
-          let n = t;
-          while (n.left) x[n.feature] <= n.threshold ? n = n.left : n = n.right;
-          s += this.lr * n.value;
-        }
-        return sigmoid(s);
-      } };
-    }
-
-    function accuracy(model, data) {
-      let correct = 0;
-      for (let i = 0; i < data.y.length; i++) {
-        if ((model.predict(data.X[i]) >= 0.5 ? 1 : 0) === data.y[i]) correct++;
-      }
-      return correct / data.y.length;
-    }
-
-    function splitTrainVal(data, frac = 0.7, seed = 5) {
-      const n = data.X.length;
-      const order = Array.from({ length: n }, (_, i) => i);
-      const rng = mulberry32(seed);
-      for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-      const nTrain = Math.floor(n * frac);
-      const pick = (idxs) => ({ X: idxs.map((i) => data.X[i]), y: idxs.map((i) => data.y[i]) });
-      return { train: pick(order.slice(0, nTrain)), val: pick(order.slice(nTrain)) };
-    }
-
-    // === UI ===
-    const boundary = document.getElementById("boundary");
-    const bctx = boundary.getContext("2d");
-    const lossC = document.getElementById("loss");
-    const lctx = lossC.getContext("2d");
-    let model = null, data = null, trainSplit = null, playing = false, timer = null;
-
-    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-
-    function opts() {
-      return {
-        lr: Number(document.getElementById("lr").value),
-        maxDepth: Number(document.getElementById("depth").value),
-        rounds: Number(document.getElementById("rounds").value),
-      };
-    }
-
-    function train() {
-      const kind = document.getElementById("dataset").value;
-      data = makeData(kind, 300, 7);
-      const split = splitTrainVal(data, 0.7, 5);
-      trainSplit = split.train;
-      const o = opts();
-      model = boost(split.train, o, split.val);
-      const step = document.getElementById("step");
-      step.max = o.rounds;
-      if (Number(step.value) > o.rounds) step.value = o.rounds;
-      render();
-    }
-
-    function partialPredict(m, x, nTrees) {
-      let s = m.base;
-      for (let i = 0; i < nTrees; i++) {
-        let n = m.trees[i];
-        while (n.left) x[n.feature] <= n.threshold ? (n = n.left) : (n = n.right);
-        s += m.lr * n.value;
-      }
-      return sigmoid(s);
-    }
-
-    function render() {
-      if (!model || !data) return;
-      const shown = Number(document.getElementById("step").value);
-      document.getElementById("stepLabel").textContent = `${shown} / ${model.trees.length}`;
-      document.getElementById("lrVal").textContent = Number(document.getElementById("lr").value).toFixed(2);
-      document.getElementById("depthVal").textContent = document.getElementById("depth").value;
-      document.getElementById("roundsVal").textContent = document.getElementById("rounds").value;
-
-      // boundary canvas
-      const dpr = window.devicePixelRatio || 1;
-      const w = boundary.clientWidth || 520, h = 400;
-      boundary.width = w * dpr; boundary.height = h * dpr; boundary.style.height = h + "px";
-      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      bctx.clearRect(0, 0, w, h);
-
-      const xs = data.X.map((p) => p[0]), ys = data.X.map((p) => p[1]);
-      const minX = Math.min(...xs) - 0.3, maxX = Math.max(...xs) + 0.3;
-      const minY = Math.min(...ys) - 0.3, maxY = Math.max(...ys) + 0.3;
-      const pad = 10;
-      const toPx = (x, y) => [
-        pad + ((x - minX) / (maxX - minX)) * (w - 2 * pad),
-        pad + (1 - (y - minY) / (maxY - minY)) * (h - 2 * pad),
-      ];
-
-      // background probability grid
-      const res = 4;
-      for (let py = 0; py < h; py += res) {
-        for (let px = 0; px < w; px += res) {
-          const x = minX + ((px - pad) / (w - 2 * pad)) * (maxX - minX);
-          const y = minY + (1 - (py - pad) / (h - 2 * pad)) * (maxY - minY);
-          const p = shown === 0 ? 0.5 : partialPredict(model, [x, y], shown);
-          // blue (class0) -> red (class1)
-          const r = Math.round(37 + p * (220 - 37));
-          const g = Math.round(99 + (1 - Math.abs(p - 0.5) * 2) * 20 - p * 40);
-          const b = Math.round(235 - p * (235 - 40));
-          bctx.fillStyle = `rgba(${r},${Math.max(0, g)},${b},0.55)`;
-          bctx.fillRect(px, py, res, res);
-        }
-      }
-
-      // points
-      data.X.forEach((pt, i) => {
-        const [px, py] = toPx(pt[0], pt[1]);
-        bctx.beginPath();
-        bctx.arc(px, py, 3.2, 0, Math.PI * 2);
-        bctx.fillStyle = data.y[i] ? "#dc2626" : "#2563eb";
-        bctx.fill();
-        bctx.strokeStyle = css("--surface"); bctx.lineWidth = 1; bctx.stroke();
-      });
-
-      // loss chart
-      const lw = lossC.clientWidth || 400, lh = 400;
-      lossC.width = lw * dpr; lossC.height = lh * dpr; lossC.style.height = lh + "px";
-      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      lctx.clearRect(0, 0, lw, lh);
-      const lp = { l: 44, r: 10, t: 14, b: 30 };
-      const shownLoss = model.losses.slice(0, shown + 1);
-      const maxL = Math.max(...model.losses), minL = Math.min(...model.losses);
-      const lx = (i) => lp.l + (i / Math.max(model.losses.length - 1, 1)) * (lw - lp.l - lp.r);
-      const ly = (v) => lp.t + (1 - (v - minL) / (maxL - minL || 1)) * (lh - lp.t - lp.b);
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-      lctx.strokeStyle = border; lctx.fillStyle = muted; lctx.font = "11px ui-monospace, monospace";
-      for (let g = 0; g <= 4; g++) {
-        const v = minL + ((maxL - minL) * g) / 4;
-        const yy = ly(v);
-        lctx.beginPath(); lctx.moveTo(lp.l, yy); lctx.lineTo(lw - lp.r, yy); lctx.stroke();
-        lctx.textAlign = "right"; lctx.fillText(v.toFixed(3), lp.l - 6, yy + 3);
-      }
-      lctx.strokeStyle = accent; lctx.lineWidth = 2; lctx.beginPath();
-      shownLoss.forEach((v, i) => (i ? lctx.lineTo(lx(i), ly(v)) : lctx.moveTo(lx(i), ly(v))));
-      lctx.stroke();
-      if (shownLoss.length) {
-        lctx.fillStyle = accent;
-        lctx.beginPath(); lctx.arc(lx(shownLoss.length - 1), ly(shownLoss[shownLoss.length - 1]), 4, 0, Math.PI * 2); lctx.fill();
-      }
-      lctx.fillStyle = muted; lctx.textAlign = "left";
-      lctx.fillText("round 0", lp.l, lh - 8);
-      lctx.textAlign = "right"; lctx.fillText("round " + model.trees.length, lw - lp.r, lh - 8);
-
-      // stats: accuracy with `shown` trees
-      const sub = { base: model.base, lr: model.lr, trees: model.trees.slice(0, shown), predict(x) { return partialPredict(model, x, shown); } };
-      const acc = shown === 0 ? 0.5 : accuracy(sub, trainSplit || data);
-      const curLoss = model.losses[shown];
-      const curVal = model.valLosses && model.valLosses.length ? model.valLosses[shown] : NaN;
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="k">round</div><div class="v">${shown}</div></div>
-        <div class="stat"><div class="k">log loss</div><div class="v">${curLoss.toFixed(4)}</div></div>
-        <div class="stat"><div class="k">val log loss</div><div class="v ${Number.isFinite(curVal) && curVal > curLoss + 0.05 ? "bad" : ""}">${Number.isFinite(curVal) ? curVal.toFixed(4) : "—"}</div></div>
-        <div class="stat"><div class="k">train accuracy</div><div class="v">${(acc * 100).toFixed(1)}%</div></div>
-        <div class="stat"><div class="k">learning rate</div><div class="v">${Number(document.getElementById("lr").value).toFixed(2)}</div></div>
-        <div class="stat"><div class="k">depth</div><div class="v">${document.getElementById("depth").value}</div></div>
-      `;
-
-      drawOverfit(shown);
-      drawImportance();
-      drawResiduals(shown);
-    }
-
-    function drawOverfit(shown) {
-      const c = document.getElementById("overfit");
-      const g = c.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = c.clientWidth || 920, h = 300;
-      c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, w, h);
-      const train = model.losses.slice(0, shown + 1);
-      const val = (model.valLosses || []).slice(0, shown + 1);
-      const all = train.concat(val);
-      if (!all.length) return;
-      const minL = Math.min(...all), maxL = Math.max(...all);
-      const pad = { l: 48, r: 12, t: 14, b: 30 };
-      const x = (i) => pad.l + (i / Math.max(model.losses.length - 1, 1)) * (w - pad.l - pad.r);
-      const y = (v) => pad.t + (1 - (v - minL) / (maxL - minL || 1)) * (h - pad.t - pad.b);
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent"), bad = css("--bad");
-      g.strokeStyle = border; g.fillStyle = muted; g.font = "11px ui-monospace, monospace";
-      for (let k = 0; k <= 4; k++) {
-        const v = minL + ((maxL - minL) * k) / 4;
-        const yy = y(v);
-        g.beginPath(); g.moveTo(pad.l, yy); g.lineTo(w - pad.r, yy); g.stroke();
-        g.textAlign = "right"; g.fillText(v.toFixed(3), pad.l - 6, yy + 3);
-      }
-      g.strokeStyle = accent; g.lineWidth = 2; g.beginPath();
-      train.forEach((v, i) => (i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))));
-      g.stroke();
-      g.strokeStyle = bad; g.lineWidth = 2; g.beginPath();
-      val.forEach((v, i) => (i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))));
-      g.stroke();
-      if (train.length) {
-        g.fillStyle = accent; g.beginPath(); g.arc(x(train.length - 1), y(train[train.length - 1]), 4, 0, Math.PI * 2); g.fill();
-      }
-      if (val.length) {
-        g.fillStyle = bad; g.beginPath(); g.arc(x(val.length - 1), y(val[val.length - 1]), 4, 0, Math.PI * 2); g.fill();
-      }
-      g.fillStyle = muted; g.textAlign = "left";
-      g.fillText("round 0", pad.l, h - 8);
-      g.textAlign = "right"; g.fillText("round " + model.trees.length, w - pad.r, h - 8);
-
-      const note = document.getElementById("overfitNote");
-      if (train.length && val.length) {
-        const gap = val[val.length - 1] - train[train.length - 1];
-        note.innerHTML = gap > 0.05
-          ? `<span style="color:var(--bad);font-weight:600">generalisation gap ${gap.toFixed(4)}</span> — validation is worse than training (overfitting).`
-          : `<span style="color:var(--good);font-weight:600">gap ${gap.toFixed(4)}</span> — validation still tracks training.`;
-      }
-    }
-
-    function drawImportance() {
-      const names = ["x1", "x2"];
-      const imp = model.importance || [];
-      const order = imp.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v);
-      const maxV = Math.max(...imp, 1e-9);
-      document.getElementById("impBars").innerHTML = order.map(({ v, i }, n) => `
-        <div class="imp-row" data-name="${names[i] || i}" data-v="${v}" style="animation-delay:${n * 0.05}s">
-          <span class="imp-name">${names[i] || "f" + i}</span>
-          <span class="imp-track"><i style="width:${(v / maxV) * 100}%"></i></span>
-          <span class="imp-val">${(v * 100).toFixed(1)}%</span>
-        </div>`).join("");
-      document.querySelectorAll(".imp-row").forEach((row) => {
-        row.addEventListener("mouseenter", () => {
-          document.getElementById("impReadout").textContent =
-            `${row.dataset.name}: ${(Number(row.dataset.v) * 100).toFixed(2)}% of total training gain across ${model.trees.length} trees.`;
-        });
-      });
-    }
-
-    function drawResiduals(shown) {
-      const c = document.getElementById("resid");
-      const g = c.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = c.clientWidth || 920, h = 300;
-      c.width = w * dpr; c.height = h * dpr; c.style.height = h + "px";
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, w, h);
-      const pad = { l: 44, r: 12, t: 14, b: 30 };
-      const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-      const X = (p) => pad.l + p * iw;
-      const Y = (r) => pad.t + ((1 - r) / 2) * ih; // residual in [-1, 1]
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-      g.strokeStyle = border; g.fillStyle = muted; g.font = "11px ui-monospace, monospace";
-      for (let k = 0; k <= 4; k++) {
-        const r = 1 - (k / 4) * 2;
-        const yy = Y(r);
-        g.beginPath(); g.moveTo(pad.l, yy); g.lineTo(w - pad.r, yy); g.stroke();
-        g.textAlign = "right"; g.fillText(r.toFixed(2), pad.l - 6, yy + 3);
-      }
-      // zero band
-      g.fillStyle = "rgba(37,99,235,0.08)";
-      g.fillRect(pad.l, Y(0.1), iw, Y(-0.1) - Y(0.1));
-      g.strokeStyle = accent; g.setLineDash([4, 4]);
-      g.beginPath(); g.moveTo(pad.l, Y(0)); g.lineTo(w - pad.r, Y(0)); g.stroke();
-      g.setLineDash([]);
-      data.X.forEach((pt, i) => {
-        const p = shown === 0 ? 0.5 : partialPredict(model, pt, shown);
-        const r = data.y[i] - p;
-        g.beginPath(); g.arc(X(p), Y(Math.max(-1, Math.min(1, r))), 3, 0, Math.PI * 2);
-        g.fillStyle = r >= 0 ? "rgba(220,38,38,0.75)" : "rgba(139,92,246,0.75)";
-        g.fill();
-      });
-      g.fillStyle = muted; g.textAlign = "left";
-      g.fillText("predicted p = 0", pad.l, h - 8);
-      g.textAlign = "right"; g.fillText("p = 1", w - pad.r, h - 8);
-    }
-
-    function play() {
-      if (playing) return;
-      playing = true;
-      document.getElementById("playBtn").textContent = "Pause";
-      const step = document.getElementById("step");
-      timer = setInterval(() => {
-        let v = Number(step.value) + 1;
-        if (v > Number(step.max)) { stop(); return; }
-        step.value = v;
-        render();
-      }, 60);
-    }
-    function stop() {
-      playing = false;
-      clearInterval(timer);
-      document.getElementById("playBtn").textContent = "Play";
-    }
-
-    document.getElementById("playBtn").addEventListener("click", () => {
-      if (playing) stop();
-      else {
-        if (Number(document.getElementById("step").value) >= Number(document.getElementById("step").max)) document.getElementById("step").value = 0;
-        play();
-      }
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => { stop(); document.getElementById("step").value = 0; train(); });
-    document.getElementById("step").addEventListener("input", () => { stop(); render(); });
-    ["dataset", "lr", "depth", "rounds"].forEach((id) =>
-      document.getElementById(id).addEventListener("change", () => { stop(); document.getElementById("step").value = 0; train(); })
-    );
-    let retrainDebounce = null;
-    ["lr", "depth", "rounds"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", () => {
-        document.getElementById("lrVal").textContent = Number(document.getElementById("lr").value).toFixed(2);
-        document.getElementById("depthVal").textContent = document.getElementById("depth").value;
-        document.getElementById("roundsVal").textContent = document.getElementById("rounds").value;
-        clearTimeout(retrainDebounce);
-        retrainDebounce = setTimeout(() => { stop(); document.getElementById("step").value = 0; train(); }, 90);
-      })
-    );
-    window.addEventListener("resize", render);
-
-    train();
-    setTimeout(play, 300);
-  </script>
-
   </main>
-  <!-- share-link: "Copy link" saves this demo's inputs in the URL (?s=...) so the link reopens with the same result. -->
-  <style>
-    .share-link-row { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    .share-link-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; max-width: 100%; }
-    .share-link-btn svg { width: 16px; height: 16px; flex: none; }
-    .share-link-out { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
-    .share-link-out input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: #1f2937; color: inherit; }
-    .share-link-out button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; cursor: pointer; }
-  </style>
-  <script>
-    (() => {
-      const FIELDS = ["dataset", "lr", "depth", "rounds", "step"];
-      const RUN = null; // a button to press after restoring, for pages that do not recompute on input
-      const $ = (id) => document.getElementById(id);
-      const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const value = (f) => (f.type === 'checkbox' ? f.checked : f.value);
-      const DEFAULTS = Object.fromEntries(FIELDS.filter((id) => $(id)).map((id) => [id, value($(id))]));
-      // Only what differs from the page's own starting values goes in the link, so it stays short.
-      const read = () => {
-        const o = {};
-        for (const id of FIELDS) { const f = $(id); if (f && value(f) !== DEFAULTS[id]) o[id] = value(f); }
-        return o;
-      };
-      const apply = (o) => {
-        for (const id of FIELDS) {
-          const f = $(id);
-          if (!f || !(id in o)) continue;
-          if (f.type === 'checkbox') f.checked = !!o[id];
-          else if (f.tagName === 'SELECT' && ![...f.options].some((op) => op.value === String(o[id]))) continue;
-          else f.value = o[id];
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        const run = RUN && $(RUN);
-        if (run?.tagName === 'FORM') run.requestSubmit(); else run?.click();
-      };
-      const show = (url) => {
-        document.querySelector('.share-link-out')?.remove();
-        const box = document.createElement('div');
-        box.className = 'share-link-out';
-        box.setAttribute('role', 'status');
-        box.innerHTML = '<span>Link copied</span><input readonly aria-label="Shareable link"><button type="button">Close</button>';
-        box.querySelector('input').value = url;
-        box.querySelector('button').addEventListener('click', () => box.remove());
-        document.body.append(box);
-        return box;
-      };
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn share-link-btn';
-      btn.title = 'Copy a link that reopens this demo with your current inputs';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span>';
-      btn.addEventListener('click', async () => {
-        const url = `${location.origin}${location.pathname}?s=${enc(read())}`;
-        btn.dataset.link = url;
-        const box = show(url);
-        try { await navigator.clipboard.writeText(url); }
-        catch { box.querySelector('span').textContent = 'Copy this link:'; box.querySelector('input').select(); }
-        if (url.length > 8000) box.querySelector('span').textContent = 'Long link (some apps may cut it):';
-      });
-      // In the header's action row when it fits; on its own row under the header when it would push the page sideways.
-      const actions = document.querySelector('header .actions') || document.querySelector('.actions');
-      const row = document.createElement('div');
-      row.className = 'share-link-row';
-      const place = () => {
-        if (!actions) { if (!row.isConnected) { row.append(btn); document.body.prepend(row); } return; }
-        if (btn.parentElement !== actions) actions.append(btn);
-        if (actions.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
-          row.append(btn);
-          (actions.closest('header') || actions).after(row);
-        } else row.remove();
-      };
-      place();
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 150); });
-      const s = new URLSearchParams(location.search).get('s');
-      if (s) {
-        let o = null;
-        try { o = dec(s); } catch { /* a damaged link just opens the demo as normal */ }
-        if (o && typeof o === 'object') {
-          const go = () => setTimeout(() => apply(o), 80);
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        }
-      }
-    })();
-  </script>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
-<!-- three-3d:start v1 -->
-<style>
-  .gb3d { position: relative; margin-top: 14px; border-radius: 14px; overflow: hidden; background: var(--surface-2, #f3f4f6); height: 360px; touch-action: none; cursor: grab; }
-  .gb3d canvas { display: block; width: 100% !important; height: 100% !important; }
-  .gb3d .hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted, #6b7280); pointer-events: none; }
-  .gb3d .title { position: absolute; left: 12px; top: 10px; font-size: 13px; font-weight: 600; pointer-events: none; }
-</style>
-<script type="module">
-  // The model's probability as a 3D landscape (three.js): height and colour are
-  // P(class 1) at every point of the plane, and the data points sit on their
-  // true class (0 = floor, 1 = top). Boosted trees are step functions, so the
-  // landscape is terraced — move the round slider and watch each tree add steps.
-  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js';
-  const anchor = document.getElementById('boundary')?.closest('.viz');
-  if (anchor && typeof partialPredict === 'function') {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const box = document.createElement('div'); box.className = 'gb3d'; box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', "3D landscape of the model's predicted probability");
-    box.innerHTML = '<span class="title">Probability landscape (3D)</span><span class="hint">Height = chance of class 1 · drag to turn</span>';
-    anchor.after(box);
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { box.remove(); }
-    if (renderer) {
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); box.prepend(renderer.domElement);
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, 2, 0.1, 100);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 1.1));
-      const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(3, 6, 4); scene.add(sun);
-      const root = new THREE.Group(); scene.add(root);
-      const N = 56, SIZE = 4, HEIGHT = 1.6;
-      const geo = new THREE.PlaneGeometry(SIZE, SIZE, N - 1, N - 1); geo.rotateX(-Math.PI / 2);
-      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(N * N * 3), 3));
-      const surf = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide, flatShading: true }));
-      root.add(surf);
-      const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(SIZE, HEIGHT, SIZE)), new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 }));
-      frame.position.y = HEIGHT / 2; root.add(frame);
-      const dotGeo = new THREE.SphereGeometry(0.035, 8, 6);
-      const m0 = new THREE.MeshBasicMaterial({ color: 0x2563eb }), m1 = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
-      let dots = new THREE.Group(); root.add(dots);
-      const blue = new THREE.Color(0x2563eb), red = new THREE.Color(0xdc2626), mid = new THREE.Color(0xe5e7eb);
-      let sig = '';
-      function rebuild() {
-        const m = typeof model !== 'undefined' ? model : null, d = typeof data !== 'undefined' ? data : null;
-        const shown = Number(document.getElementById('step')?.value || 0);
-        if (!m || !d) return;
-        const s = `${m.trees.length}|${m.losses[0]}|${shown}|${d.X.length}|${d.X[0]}`;
-        if (s === sig) return; sig = s;
-        const xs = d.X.map((p) => p[0]), ys = d.X.map((p) => p[1]);
-        const minX = Math.min(...xs) - 0.3, maxX = Math.max(...xs) + 0.3, minY = Math.min(...ys) - 0.3, maxY = Math.max(...ys) + 0.3;
-        const pos = geo.attributes.position.array, col = geo.attributes.color.array, c = new THREE.Color();
-        for (let i = 0; i < N * N; i++) {
-          const gx = pos[i * 3], gz = pos[i * 3 + 2];
-          const x = minX + ((gx + SIZE / 2) / SIZE) * (maxX - minX), y = minY + (1 - (gz + SIZE / 2) / SIZE) * (maxY - minY);
-          const p = shown === 0 ? 0.5 : partialPredict(m, [x, y], shown);
-          pos[i * 3 + 1] = p * HEIGHT;
-          (p < 0.5 ? c.copy(blue).lerp(mid, p * 2) : c.copy(mid).lerp(red, (p - 0.5) * 2)).toArray(col, i * 3);
-        }
-        geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
-        root.remove(dots); dots = new THREE.Group(); root.add(dots);
-        d.X.forEach((pt, i) => {
-          const s3 = new THREE.Mesh(dotGeo, d.y[i] ? m1 : m0);
-          s3.position.set(((pt[0] - minX) / (maxX - minX)) * SIZE - SIZE / 2, (d.y[i] ? HEIGHT : 0) + 0.04, (1 - (pt[1] - minY) / (maxY - minY)) * SIZE - SIZE / 2);
-          dots.add(s3);
-        });
-      }
-      const orbit = { yaw: 0.7, pitch: 0.75, drag: false, x: 0, y: 0, auto: !reduce };
-      box.addEventListener('pointerdown', (e) => { orbit.drag = true; orbit.auto = false; orbit.x = e.clientX; orbit.y = e.clientY; box.setPointerCapture(e.pointerId); });
-      box.addEventListener('pointermove', (e) => { if (!orbit.drag) return; orbit.yaw -= (e.clientX - orbit.x) * 0.01; orbit.pitch = Math.max(0.2, Math.min(1.4, orbit.pitch - (e.clientY - orbit.y) * 0.008)); orbit.x = e.clientX; orbit.y = e.clientY; });
-      box.addEventListener('pointerup', () => { orbit.drag = false; });
-      const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } };
-      new ResizeObserver(fit).observe(box); fit();
-      let raf = 0, visible = true, last = 0;
-      function tick(t) {
-        raf = 0; if (!visible || document.hidden) return; raf = requestAnimationFrame(tick);
-        if (t - last > 200) { rebuild(); last = t; }
-        if (orbit.auto) orbit.yaw += 0.0025;
-        const dist = 7.6;
-        camera.position.set(Math.sin(orbit.yaw) * Math.cos(orbit.pitch) * dist, Math.sin(orbit.pitch) * dist + 0.4, Math.cos(orbit.yaw) * Math.cos(orbit.pitch) * dist);
-        camera.lookAt(0, HEIGHT / 2.5, 0);
-        renderer.render(scene, camera);
-      }
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(box);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !raf) raf = requestAnimationFrame(tick); });
-      raf = requestAnimationFrame(tick);
-    }
-  }
-</script>
-<!-- three-3d:end -->
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>
