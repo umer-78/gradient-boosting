@@ -33,7 +33,7 @@ housing.csv: 3,000 rows, 6 features, target 'price' (regression)
 ```
 
 - **38 tests**, Python 3.11–3.14, NumPy the only dependency
-- **9 more** check the demo's JavaScript against this package: the same trees, thresholds, losses and scores (on the deliberately overgrown model, held-out loss agrees to 0.1%, because so many of its splits tie)
+- **15 more** cover the demo: the page's parts, and its JavaScript against this package: the same trees, thresholds, losses and scores (on the deliberately overgrown model, held-out loss agrees to 0.1%, because so many of its splits tie)
 - Every analytic gradient is checked against finite differences — a boosting
   implementation with a wrong gradient still trains and still produces plausible
   numbers, it just converges to the wrong place
@@ -45,7 +45,7 @@ git clone https://github.com/umer-78/gradient-boosting.git
 cd gradient-boosting
 pip install -e ".[dev]"
 pytest -q                          # 38 tests
-node --test tests/web/*.test.mjs   # 9 tests of the demo, needs Node 22+
+node --test tests/web/*.test.mjs   # 15 tests of the demo, needs Node 22+
 
 gboost train      data/housing.csv
 gboost train      data/churn.csv --early-stopping 20 --rounds 2000
@@ -220,7 +220,7 @@ data/                    two generated datasets, each with a planted noise colum
 tools/make_data.py       the generator; CI fails if the output drifts
 tools/export_demo.py     copies the tables into the demo and records the models it must match
 docs/gboost.js           the same algorithm for the browser
-tests/                   38 tests, plus 9 for the demo in tests/web
+tests/                   38 tests, plus 15 for the demo in tests/web
 ```
 
 ## Not included
